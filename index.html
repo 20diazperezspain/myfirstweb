@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Idioma de la página: ayuda a buscadores y lectores de pantalla -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la web se adapte al ancho del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peluquería Marea · Corte, barba y color</title>
+  <!-- Descripción que puede aparecer en los resultados de Google -->
+  <meta name="description" content="Peluquería Marea: corte, barba y color con cita previa. Web de práctica con datos ficticios.">
+
+  <style>
+    /* ==== 1. VARIABLES ====
+       Aquí guardamos los colores y tamaños para cambiarlos en un solo sitio.
+       Prueba a cambiar --acento y mira cómo cambia toda la web. */
+    :root {
+      --tinta: #0f2f3a;      /* azul marino: texto y fondos oscuros */
+      --espuma: #eef4f2;     /* fondo claro */
+      --alga: #2f6b5e;       /* verde: detalles */
+      --acento: #c79a2b;     /* dorado: botones */
+      --blanco: #ffffff;
+      --texto-titulos: Georgia, "Times New Roman", serif;
+      --texto-cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* ==== 2. AJUSTES GENERALES ==== */
+    * { box-sizing: border-box; }   /* el ancho incluye relleno y borde */
+    body {
+      margin: 0;
+      font-family: var(--texto-cuerpo);
+      line-height: 1.6;
+      color: var(--tinta);
+      background: var(--espuma);
+    }
+    h1, h2, h3 { font-family: var(--texto-titulos); line-height: 1.15; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; max-width: 60ch; }   /* líneas cómodas de leer */
+    a { color: inherit; }
+
+    /* Contenedor: centra el contenido y limita su ancho */
+    .contenedor { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+    /* Enlace "saltar al contenido" para quien navega con teclado */
+    .saltar { position: absolute; left: -999px; }
+    .saltar:focus { left: 1rem; top: 1rem; background: var(--blanco); padding: .5rem 1rem; z-index: 10; }
+
+    /* Foco visible al navegar con el tabulador */
+    a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+    /* ==== 3. CABECERA ==== */
+    header { background: var(--tinta); color: var(--espuma); }
+    .barra {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: space-between; align-items: center;
+      padding: 1rem 0;
+    }
+    .logo { font-family: var(--texto-titulos); font-size: 1.4rem; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    /* ==== 4. PORTADA (HERO) ==== */
+    .portada { background: var(--tinta); color: var(--espuma); padding: 3rem 0 5rem; }
+    .portada h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); max-width: 14ch; }
+    .portada p { font-size: 1.15rem; opacity: .9; }
+    .boton {
+      display: inline-block; background: var(--acento); color: var(--tinta);
+      padding: .8rem 1.5rem; border-radius: 2rem; font-weight: 700; text-decoration: none;
+    }
+    .boton:hover { background: #dcae3b; }
+
+    /* ==== 5. SECCIONES ==== */
+    section { padding: 3.5rem 0; }
+    section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+
+    /* Tabla de precios: es una tabla porque son datos en filas y columnas */
+    .tabla-scroll { overflow-x: auto; }   /* en móvil se desplaza sin romper la página */
+    table { width: 100%; border-collapse: collapse; background: var(--blanco); }
+    th, td { text-align: left; padding: .9rem 1rem; border-bottom: 1px solid #d5e2de; }
+    th { background: var(--alga); color: var(--blanco); }
+    td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+
+    /* Horarios y contacto, en dos columnas si hay espacio (CSS Grid) */
+    .dos-columnas { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .caja { background: var(--blanco); padding: 1.5rem; border-left: 6px solid var(--alga); }
+    .caja h3 { font-size: 1.3rem; }
+    .caja ul { list-style: none; padding: 0; margin: 0; }
+    .caja li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed #c4d6d1; }
+
+    /* ==== 6. PIE DE PÁGINA ==== */
+    footer { background: var(--tinta); color: var(--espuma); padding: 1.5rem 0; font-size: .9rem; }
+    footer p { margin: 0; max-width: none; }
+  </style>
+</head>
+
+<body>
+  <a class="saltar" href="#servicios">Saltar al contenido</a>
+
+  <!-- ==== CABECERA CON MENÚ ==== -->
+  <header>
+    <div class="contenedor barra">
+      <a class="logo" href="#inicio">Peluquería Marea</a>
+      <nav aria-label="Principal">
+        <!-- Los enlaces con # llevan a la sección que tenga ese id -->
+        <a href="#servicios">Servicios</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==== PORTADA ==== -->
+    <div class="portada" id="inicio">
+      <div class="contenedor">
+        <h1>Corte, barba y color sin prisas</h1>
+        <p>Trabajamos con cita previa para que no esperes. Reserva por teléfono o WhatsApp.</p>
+        <a class="boton" href="#contacto">Pedir cita</a>
+      </div>
+    </div>
+
+    <!-- ==== SERVICIOS Y PRECIOS ==== -->
+    <section id="servicios">
+      <div class="contenedor">
+        <h2>Servicios y precios</h2>
+        <p>Precios con IVA incluido. El color incluye lavado y secado.</p>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Servicio</th><th scope="col">Duración</th><th scope="col">Precio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Corte de pelo</td><td>30 min</td><td>14 €</td></tr>
+              <tr><td>Arreglo de barba</td><td>20 min</td><td>9 €</td></tr>
+              <tr><td>Corte y barba</td><td>45 min</td><td>20 €</td></tr>
+              <tr><td>Color</td><td>90 min</td><td>35 €</td></tr>
+              <tr><td>Peinado para evento</td><td>60 min</td><td>30 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== HORARIOS Y CONTACTO ==== -->
+    <section id="horarios">
+      <div class="contenedor dos-columnas">
+        <div class="caja">
+          <h3>Horarios</h3>
+          <ul>
+            <li><span>Lunes a viernes</span><span>9:30 – 20:00</span></li>
+            <li><span>Sábados</span><span>9:30 – 14:00</span></li>
+            <li><span>Domingos</span><span>Cerrado</span></li>
+          </ul>
+        </div>
+
+        <div class="caja" id="contacto">
+          <h3>Contacto</h3>
+          <p>Calle del Mar, 12 (dirección ficticia)</p>
+          <p>Teléfono: 600 000 000<br>Correo: hola@ejemplo.com</p>
+          <!-- tel: permite llamar con un toque desde el móvil -->
+          <a class="boton" href="tel:+34600000000">Llamar ahora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>© 2026 Peluquería Marea. Web de práctica con datos ficticios.</p>
+    </div>
+  </footer>
+</body>
+</html>
